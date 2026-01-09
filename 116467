@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>QuantumYield Investment</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+
+  --bg:#050505;
+
+  --gold:#D4AF37;
+
+  --glass:rgba(255,255,255,.08);
+
+  --border:rgba(255,255,255,.12);
+
+}
+
+*{box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
+
+body{margin:0;background:var(--bg);color:#fff}
+
+/* NAV */
+
+nav{
+
+  position:sticky;top:0;z-index:999;
+
+  backdrop-filter:blur(14px);
+
+  background:var(--glass);
+
+  border-bottom:1px solid var(--border);
+
+}
+
+.nav{
+
+  max-width:1200px;margin:auto;
+
+  display:flex;justify-content:space-between;
+
+  padding:14px 20px;
+
+}
+
+.nav a{margin-left:18px;cursor:pointer}
+
+/* SPA */
+
+.page{display:none;padding:60px 20px}
+
+.page.active{display:block}
+
+/* UI */
+
+.container{max-width:1200px;margin:auto}
+
+.card{
+
+  background:var(--glass);
+
+  border:1px solid var(--border);
+
+  border-radius:14px;
+
+  padding:20px;
+
+}
+
+.gold{color:var(--gold)}
+
+.btn{
+
+  background:linear-gradient(135deg,var(--gold),#fff2b0);
+
+  border:none;border-radius:10px;
+
+  padding:10px 16px;font-weight:600;cursor:pointer;
+
+}
+
+/* GRID */
+
+.grid{display:grid;gap:20px}
+
+@media(min-width:768px){
+
+.grid-2{grid-template-columns:1fr 1fr}
+
+.grid-3{grid-template-columns:repeat(3,1fr)}
+
+}
+
+/* TABLE */
+
+table{width:100%;border-collapse:collapse}
+
+th,td{padding:10px;font-size:14px}
+
+th{color:var(--gold)}
+
+tr{border-bottom:1px solid rgba(255,255,255,.06)}
+
+/* FORM */
+
+input,select,textarea{
+
+  width:100%;padding:10px;
+
+  background:#0b0b0b;color:#fff;
+
+  border:1px solid var(--border);
+
+  border-radius:8px;
+
+}
+
+/* HERO */
+
+.hero h1{font-size:clamp(2rem,4vw,3.2rem)}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+  <div class="nav">
+
+    <b class="gold">QuantumYield</b>
+
+    <div>
+
+      <a onclick="go('home')">Home</a>
+
+      <a onclick="go('bounty')">Bounty</a>
+
+      <a onclick="go('trust')">Live</a>
+
+      <a onclick="go('faq')">FAQ</a>
+
+      <a onclick="go('dashboard')">Account</a>
+
+    </div>
+
+  </div>
+
+</nav>
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+
+<div class="container hero grid grid-2">
+
+  <div>
+
+    <h1>Earn <span class="gold">50%</span> Profit<br>In Just <span class="gold">24 Hours</span></h1>
+
+    <p>Minimum deposit $1 • Instant activation • Global payouts</p>
+
+  </div>
+
+  <div class="card">
+
+    <h3>Profit Calculator</h3>
+
+    <input type="range" min="1" max="1000" value="10" oninput="calc(this.value)">
+
+    <p>Deposit: $<span id="inv">10</span></p>
+
+    <p>Profit: <span class="gold">$<span id="profit">5</span></span></p>
+
+    <p>Total Return: <span class="gold">$<span id="total">15</span></span></p>
+
+  </div>
+
+</div>
+
+</section>
+
+<!-- TRUST -->
+
+<section id="trust" class="page">
+
+<div class="container grid grid-2">
+
+  <div class="card">
+
+    <h3>Latest Deposits</h3>
+
+    <table id="dep"></table>
+
+  </div>
+
+  <div class="card">
+
+    <h3>Latest Withdrawals</h3>
+
+    <table id="wit"></table>
+
+  </div>
+
+</div>
+
+</section>
+
+<!-- BOUNTY -->
+
+<section id="bounty" class="page">
+
+<div class="container grid grid-2">
+
+  <div class="card">
+
+    <h3>YouTube Promotion</h3>
+
+    <p>$20 – $200 per approved video</p>
+
+    <ul>
+
+      <li>Minimum 1 minute</li>
+
+      <li>Link in description</li>
+
+    </ul>
+
+  </div>
+
+  <div class="card">
+
+    <h3>Social Media Tasks</h3>
+
+    <p>$5 – $50 per post</p>
+
+    <ul>
+
+      <li>Facebook / X / TikTok</li>
+
+      <li>Public visibility</li>
+
+    </ul>
+
+  </div>
+
+</div>
+
+</section>
+
+<!-- FAQ -->
+
+<section id="faq" class="page">
+
+<div class="container card">
+
+  <p>✔ Minimum Deposit: $1</p>
+
+  <p>✔ Minimum Withdrawal: $1</p>
+
+  <p>✔ Profit credited automatically after 24 hours</p>
+
+  <p>⚠ Crypto investment involves risk</p>
+
+</div>
+
+</section>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="page">
+
+<div class="container grid grid-3">
+
+<div class="card">
+
+  <h3>Account</h3>
+
+  <p>Balance: <span class="gold">$150.00</span></p>
+
+  <p>Active Deposit: $100</p>
+
+</div>
+
+<div class="card">
+
+  <h3>Deposit</h3>
+
+  <select onchange="wallet(this.value)">
+
+    <option>USDT TRC20</option>
+
+    <option>BTC</option>
+
+    <option>ETH</option>
+
+    <option>TRX</option>
+
+  </select>
+
+  <p id="wallet">Wallet: TX9A...USDT</p>
+
+</div>
+
+<div class="card">
+
+  <h3>Withdraw</h3>
+
+  <input placeholder="Amount ($)">
+
+  <input placeholder="Your Wallet">
+
+  <button class="btn" style="margin-top:10px">Request</button>
+
+</div>
+
+<div class="card">
+
+  <h3>Referrals</h3>
+
+  <input value="https://quantumyield.io/?ref=QX91">
+
+  <p>Commission: 10%</p>
+
+</div>
+
+<div class="card">
+
+  <h3>Bounty Submission</h3>
+
+  <input placeholder="Promotion link">
+
+  <button class="btn" style="margin-top:10px">Submit</button>
+
+</div>
+
+<div class="card">
+
+  <h3>Support Ticket</h3>
+
+  <select>
+
+    <option>Deposit</option>
+
+    <option>Withdrawal</option>
+
+    <option>Bounty</option>
+
+  </select>
+
+  <textarea placeholder="Message"></textarea>
+
+  <button class="btn" style="margin-top:10px">Send</button>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+function go(id){
+
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'))
+
+ document.getElementById(id).classList.add('active')
+
+}
+
+function calc(v){
+
+ inv.textContent=v
+
+ profit.textContent=(v*0.5).toFixed(2)
+
+ total.textContent=(v*1.5).toFixed(2)
+
+}
+
+function name(){
+
+ const c="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+ return c[Math.random()*26|0]+"***"+c[Math.random()*26|0]
+
+}
+
+function row(){
+
+ return `<tr><td>${name()}</td><td>$${(Math.random()*200).toFixed(2)}</td><td>TX${Math.random().toString(36).slice(2,8)}</td></tr>`
+
+}
+
+setInterval(()=>{
+
+ dep.innerHTML=row()+row()+row()
+
+ wit.innerHTML=row()+row()+row()
+
+},2000)
+
+function wallet(v){
+
+ wallet.innerText="Wallet: "+v+"_"+Math.random().toString(36).slice(2,10)
+
+}
+
+</script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>
